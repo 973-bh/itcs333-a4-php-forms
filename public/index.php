@@ -18,17 +18,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!validate_required($name)) {
         $errors['name'] = 'Name is required.';
     } elseif (!validate_length($name, 2, 60)) {
-        $errors['name'] = 'Name must be between 2 and 60 characters.';
+        $errors['name'] = 'Name is invalid. It must be between 2 and 60 characters.';
     }
 
     if (!validate_email($email)) {
-        $errors['email'] = 'Please enter a valid email address.';
+        $errors['email'] = 'Email is invalid.';
     }
 
     if (!validate_required($message)) {
         $errors['message'] = 'Message is required.';
     } elseif (!validate_length($message, 10, 1000)) {
-        $errors['message'] = 'Message must be between 10 and 1000 characters.';
+        $errors['message'] = 'Message is invalid. It must be between 10 and 1000 characters.';
     }
 
     if (empty($errors)) {
@@ -36,7 +36,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 }
-
 ?>
 
 <!DOCTYPE html>
@@ -59,7 +58,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <label>
             Name:
-            <input type="text" name="name"
+            <input type="text"
+                   name="name"
                    value="<?= htmlspecialchars($name) ?>">
         </label>
 
@@ -71,7 +71,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         <label>
             Email:
-            <input type="email" name="email"
+            <input type="email"
+                   name="email"
                    value="<?= htmlspecialchars($email) ?>">
         </label>
 
